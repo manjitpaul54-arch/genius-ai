@@ -1,0 +1,123 @@
+!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GENIUS AI</title>
+<style>
+body {
+ margin:0;
+ background:#101827;
+ color:white;
+ font-family:Arial;
+}
+header {
+ background:#1b2a44;
+ padding:20px;
+ text-align:center;
+ font-size:24px;
+ font-weight:bold;
+}
+#chat {
+ padding:15px;
+ height:65vh;
+ overflow-y:auto;
+}
+.message {
+ padding:13px;
+ margin:12px 0;
+ border-radius:14px;
+ max-width:85%;
+ overflow-wrap:anywhere;
+}
+.user {
+ background:#287cff;
+ margin-left:auto;
+}
+.ai {
+ background:#26364e;
+}
+.bottom {
+ display:flex;
+ gap:8px;
+ padding:12px;
+ background:#1b2a44;
+}
+input {
+ flex:1;
+ min-width:0;
+ padding:14px;
+ border-radius:12px;
+ border:none;
+ font-size:16px;
+}
+button {
+ border:none;
+ border-radius:10px;
+ padding:12px;
+ background:#287cff;
+ color:white;
+}
+.clear {
+ display:block;
+ margin:10px auto;
+}
+</style>
+</head>
+<body>
+
+<header>🤖 GENIUS AI</header>
+
+<button class="clear" onclick="clearChat()">
+Clear Chat
+</button>
+
+<div id="chat">
+<div class="message ai">
+Hello! Welcome to GENIUS AI.
+How can I help you?
+</div>
+</div>
+
+<div class="bottom">
+<input id="question"
+placeholder="Ask anything...">
+<button onclick="send()">Send</button>
+</div>
+
+<script>
+function send() {
+ let input = document.getElementById("question");
+ let q = input.value.trim();
+
+ if(!q) return;
+
+ let chat = document.getElementById("chat");
+
+ let user = document.createElement("div");
+ user.className = "message user";
+ user.innerText = q;
+ chat.appendChild(user);
+
+ let answer = document.createElement("div");
+ answer.className = "message ai";
+ answer.innerText =
+ "Your message received! Real AI connection coming soon.";
+ chat.appendChild(answer);
+
+ input.value = "";
+ chat.scrollTop = chat.scrollHeight;
+}
+
+function clearChat() {
+ document.getElementById("chat").innerHTML =
+ '<div class="message ai">Hello! Welcome to GENIUS AI.</div>';
+}
+
+document.getElementById("question")
+.addEventListener("keydown",function(e){
+ if(e.key==="Enter") send();
+});
+</script>
+
+</body>
+</html>
