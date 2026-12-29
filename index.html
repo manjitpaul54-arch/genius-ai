@@ -1,4 +1,5 @@
-!DOCTYPE html>
+
+<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -106,7 +107,17 @@ function send() {
 
  input.value = "";
  chat.scrollTop = chat.scrollHeight;
+ localStorage.setItem("geniusChat", chat.innerHTML);
 }
+  
+  window.onload = function() {
+  let chat = document.getElementById("chat");
+  let savedChat = localStorage.getItem("geniusChat");
+
+  if(savedChat) {
+    chat.innerHTML = savedChat;
+  }
+};
 
 function clearChat() {
  document.getElementById("chat").innerHTML =
@@ -121,3 +132,4 @@ document.getElementById("question")
 
 </body>
 </html>
+
