@@ -107,9 +107,8 @@ function send() {
 
  input.value = "";
  chat.scrollTop = chat.scrollHeight;
- localStorage.setItem("geniusChat", chat.innerHTML);
 }
-  
+  localStorage.setItem("geniusChat", chat.innerHTML);
   window.onload = function() {
   let chat = document.getElementById("chat");
   let savedChat = localStorage.getItem("geniusChat");
@@ -132,4 +131,5 @@ document.getElementById("question")
 
 </body>
 </html>
+
 
