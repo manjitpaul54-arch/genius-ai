@@ -119,9 +119,13 @@ function send() {
 };
 
 function clearChat() {
- document.getElementById("chat").innerHTML =
- '<div class="message ai">Hello! Welcome to GENIUS AI.</div>';
-}
+ if(confirm("Are you sure you want to clear the chat?")) {
+  document.getElementById("chat").innerHTML =
+  '<div class="message ai">Hello! Welcome to GENIUS AI.</div>';
+
+  localStorage.removeItem("geniusChat");
+ }
+
 
 document.getElementById("question")
 .addEventListener("keydown",function(e){
@@ -132,4 +136,4 @@ document.getElementById("question")
 </body>
 </html>
 
-
+ 
